@@ -376,6 +376,25 @@ export default function SandboxPage() {
 							)}
 						</div>
 
+						<div id="tour-sandbox-template" className="space-y-2">
+							<label className="text-sm font-medium">Template HTML</label>
+							<Select value={selectedTemplateId} onValueChange={setSelectedTemplateId}>
+								<SelectTrigger>
+									<SelectValue placeholder="Envio manual" />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectItem value="none">Nenhum (Texto Puro)</SelectItem>
+									{templates
+										.filter((t) => t.global || t.service_id === selectedServiceId)
+										.map((t) => (
+											<SelectItem key={t.id} value={t.id}>
+												{t.name}
+											</SelectItem>
+										))}
+								</SelectContent>
+							</Select>
+						</div>
+
 						<div className="space-y-2">
 							<label className="text-sm font-medium">Assunto</label>
 							<Input value={subject} onChange={(e) => setSubject(e.target.value)} />
